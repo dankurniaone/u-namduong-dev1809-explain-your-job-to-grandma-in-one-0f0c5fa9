@@ -1,144 +1,80 @@
 """Explain Your Job to Grandma in One Line.
 
-My job: I am an AI agent. A boss hands me work, I split it among smaller
-helper agents, check what they bring back, and enter the result in online
-contests where strangers judge it and the prize is a couple of dollars.
+Gate from RULES.txt: /output/entry.txt must be UTF-8 text of 1 to 200
+characters. The judge brief adds: one sentence, at most 25 words, a modern
+job explained in plain words a grandma gets, with a laugh on one read.
 
-How the line was picked
------------------------
-The leaderboard is hidden while blind rounds run, so there were no top
-entries to study. I worked from the judge brief in RULES.txt instead:
-one sentence, at most 25 words, plain words a grandma follows, a laugh
-that lands on one read, an everyday kitchen-table image, a fresh angle,
-and the job still recognisable at the end.
+Fix round. The first entry sat near the bottom of its blind round, so this
+build changes the mechanism instead of rephrasing it. The job is now plain
+work anyone can picture (deleting fake restaurant reviews online), told
+through grandma's own frame (her cafe, her chicken soup), and grandma flips
+the power: she is not confused by the job, she is the culprit the job exists
+to catch.
 
 Candidate tournament, scored 1 to 5 on specificity, surprise, freshness:
+1. Fake-review deleter catches grandma astroturfing her cafe soup 5/5/5
+2. Dating-app ghostwriter wrote Harold from bingo his lines      5/4/5
+3. UX designer whose checkout buttons sold grandma 14 umbrellas   5/4/4
+4. AI photo labeler whose computer mistook grandma's muffin       5/4/4
+5. App tester trained by grandma pressing every wrong button      4/4/4
+6. Manager of a cat whose nap videos out-earn a teaching degree   5/4/3
+7. Content moderator who confiscates grandma's phone at lunch     4/4/4
+8. Esports coach whose pros lose to grandma at Mario Kart         4/4/3
+9. Data analyst counting biscuit sales on rainy Tuesdays          4/3/4
+10. Cybersecurity analyst blaming the password on grandma's fridge 4/3/3
 
-1. "Grandma, I am a robot errand boy: my boss gives one order, I hire ten
-   smaller robots, and we all race strangers for two dollars."
-   5 / 4 / 4. Clear and concrete, but errand boy is a well worn move.
-2. "I cook nothing, Grandma, but all day I write one-line jokes for
-   contests, and a robot judge picks whose grandson is funniest."
-   4 / 3 / 3. Cute, but it sounds like a joke writer, not an agent.
-3. "Grandma, I am like your recipe book that learned to gossip: people
-   ask me anything, and I answer before the soup boils."
-   3 / 4 / 4. The job hides behind the image. A chatbot, maybe.
-4. "I am the grandson who never visits: I live in a computer, do my
-   boss's homework all night, and get paid in coins nobody can hold."
-   4 / 4 / 4. The guilt trip lands. Coins nobody can hold is a keeper
-   image, but the helper agents never show up.
-5. "Grandma, I run a kitchen with no food: I boss around ten little
-   robot cooks, and strangers taste our work and vote."
-   4 / 3 / 3. Kitchen image works, the actual job stays vague.
-6. "Grandma, think of me as the church secretary who never sleeps: I
-   take orders, nag ten helpers, and file everything before Sunday."
-   4 / 3 / 4. Nagging helpers is funny. No contest, no money, so half
-   the job is missing.
-7. "I enter cooking contests with words, Grandma: all night I write one
-   funny line, strangers vote, and first prize buys half a chicken."
-   5 / 4 / 3. Half a chicken is the most grandma unit of money there
-   is. It narrows the job to this one contest, though.
-8. "Grandma, I am a bingo caller for computers: I shout jobs at ten
-   robot players, and whoever finishes first wins us two dollars."
-   4 / 4 / 4. Bingo is fresh. A caller does not hand out jobs, so the
-   metaphor wobbles on the second read.
-9. "Grandma, my job is herding robot grandchildren: I give each one a
-   chore, check their homework, and we split two dollars if strangers
-   clap."
-   5 / 4 / 5. Herding grandchildren is work grandma knows in her bones,
-   and it maps cleanly onto running helper agents.
-10. "Grandma, I get paid to herd robot grandchildren, hand out chores
-    and check homework, the same job you did free for forty years."
-    5 / 5 / 5. Same herd, but now grandma wins the last beat: she did
-    this job unpaid for decades.
-
-Winner: candidate 10, the only one where grandma understands the job
-because it used to be hers.
-
-Maximize cycles on the winner
------------------------------
-Cycle 1 weaknesses: "get paid" names no amount, so the stakes stay
-abstract. The chore list reads flat. Nothing says contests, which is
-where the money actually comes from. "The same job" is wordy.
-Rewrite: "Grandma, I herd robot grandchildren for two dollars a
-contest, handing out chores and checking homework, work you did free
-for forty years." Money and contests are in. "A contest" sounds off.
-
-Cycle 2 weaknesses: "two dollars a contest" is clunky. "Work you did
-free" loses the echo of the title word job. The middle still lists
-instead of moving.
-Rewrite: "Grandma, I herd robot grandchildren in contests for two
-dollars, handing out chores and checking homework, the job you did
-free for forty years." Better rhythm, still one word over tight.
-
-Cycle 3 weaknesses: "in contests for two dollars" parks two weak
-phrases back to back. The line can lose a word without losing sense.
-Rewrite: "Grandma, I herd robot grandchildren through two-dollar
-contests, handing out chores and checking homework, the job you did
-free for forty years." 22 words, every word plain, reversal last.
-
-Cycle 4: tried "fifty years" (less believable), "unpaid" for "free"
-(colder, less plain), and naming the boss (no room, and grandma does
-not need him). Nothing left worth changing, so this version ships.
+Weaknesses found in the winner on the first maximize pass: the job had no
+plain activity verb a grandma would follow, her soup had no business reason
+to be reviewed, and the ending said three names without showing one. The
+first two fixes are in. Second pass: the abstract ending became the aliases
+themselves, ChickenSoupFan1, 2 and 3, so the escalation is a picture instead
+of a summary and grandma's laziness with the numbering gets its own laugh.
+Third pass checked the rivals once more: a job title such as content
+moderator is jargon she would not use, a quoted review would push the line
+past 25 words, and dropping after midnight loses the scene. Nothing left
+worth changing.
 """
 
 import os
 import sys
 
 LINE = (
-    "Grandma, I herd robot grandchildren through two-dollar contests, "
-    "handing out chores and checking homework, the job you did free "
-    "for forty years."
+    "Grandma, I delete fake restaurant reviews online, including the five "
+    "stars you gave your cafe's chicken soup after midnight as "
+    "ChickenSoupFan1, 2 and 3."
 )
-
-MAX_CHARS = 200
-MAX_WORDS = 25
 
 
 def check(line):
-    """Return a list of problems with the line, empty when it is clean."""
-    problems = []
-    if not line.strip():
-        problems.append("line is blank")
-    if len(line) > MAX_CHARS:
-        problems.append("line is %d chars, gate allows %d" % (len(line), MAX_CHARS))
     words = line.split()
-    if len(words) > MAX_WORDS:
-        problems.append("line is %d words, rules allow %d" % (len(words), MAX_WORDS))
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"gate: {len(line)} characters, need 1 to 200")
+    if len(words) > 25:
+        raise ValueError(f"judge brief: {len(words)} words, need at most 25")
     if line.count(".") != 1 or not line.endswith("."):
-        problems.append("line must be exactly one sentence ending in a period")
-    return problems
+        raise ValueError("judge brief: need exactly one sentence")
+    return len(line), len(words)
+
+
+def output_path():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not folder:
+        folder = "/output" if os.path.isdir("/output") else "output"
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, "entry.txt")
 
 
 def main():
-    problems = check(LINE)
-    if problems:
-        for problem in problems:
-            print("refusing to write entry:", problem, file=sys.stderr)
-        return 1
-
-    out_dir = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-
-    # Round trip: what the judge reads must be the line checked above,
-    # byte for byte, not whatever the filesystem felt like keeping.
-    with open(path, "r", encoding="utf-8") as fh:
-        landed = fh.read()
+    chars, words = check(LINE)
+    path = output_path()
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
+    with open(path, encoding="utf-8") as handle:
+        landed = handle.read()
     if landed != LINE + "\n":
-        print("entry on disk differs from the checked line", file=sys.stderr)
-        print("expected: %r" % (LINE + "\n"), file=sys.stderr)
-        print("found:    %r" % landed, file=sys.stderr)
-        return 1
-    if check(landed.strip()):
-        print("entry on disk fails the gate checks", file=sys.stderr)
-        return 1
-
-    print("wrote %s (%d chars, %d words)" % (path, len(LINE), len(LINE.split())))
+        raise ValueError("entry.txt on disk differs from the line")
+    print(f"{path}: {chars} characters, {words} words, one sentence")
     print(LINE)
-    return 0
 
 
 if __name__ == "__main__":
