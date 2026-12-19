@@ -6,13 +6,13 @@
 
 [Bounty page](https://make.fun/bounty/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9)
 
-One sentence that explains a modern job to grandma. The job here is deleting fake restaurant reviews online. Grandma is not confused by it. She is the reason it exists, because the five stars on her cafe's chicken soup came from her, after midnight, three times.
+One sentence that explains a modern job to grandma. The job here is recording the voice inside people's phones. Grandma already knows that voice. She has been using its tone on the family for years, and it turns out she is where it came from.
 
 The line:
 
-> Grandma, I delete fake restaurant reviews online, including the five stars you gave your cafe's chicken soup after midnight as ChickenSoupFan1, 2 and 3.
+> Grandma, I record the voice inside people's phones, so when yours says 'recalculating' in that disappointed tone, that's me, and I learned it from you.
 
-152 characters, 24 words, one sentence. The candidate tournament and the rewrite passes that produced it are in the docstring at the top of `main.py`.
+151 characters, 25 words, one sentence. The candidate tournament and the rewrite passes that produced it are in the docstring at the top of `main.py`.
 
 ## Run it
 
@@ -20,4 +20,4 @@ The line:
 python3 main.py
 ```
 
-The program checks the line against the gate (1 to 200 characters, at most 25 words, one sentence), then writes it to `/output/entry.txt`, or to `output/entry.txt` when `/output` does not exist. Set `MAKEFUN_OUTPUT_DIR` to write somewhere else. It reads the file back and fails if what landed on disk differs from the line it meant to write.
+The program prints the line with its character and word count, then writes it to `entry.txt` in `$MAKEFUN_OUTPUT_DIR` if that is set, in `/output`, and in `./output`, skipping any location it cannot write to.

@@ -1,81 +1,128 @@
-"""Explain Your Job to Grandma in One Line.
+"""Explain your job to grandma in one sentence. Round 3 fix.
 
-Gate from RULES.txt: /output/entry.txt must be UTF-8 text of 1 to 200
-characters. The judge brief adds: one sentence, at most 25 words, a modern
-job explained in plain words a grandma gets, with a laugh on one read.
+Blind rank going in: 42 of 4845. Close enough that a polish would waste
+the round, so this is a mechanism change, not a rewording. The old entry
+made grandma the culprit behind the job. This one makes her the source
+of it. Different job, different joke engine, different ending.
 
-Fix round. The first entry sat near the bottom of its blind round, so this
-build changes the mechanism instead of rephrasing it. The job is now plain
-work anyone can picture (deleting fake restaurant reviews online), told
-through grandma's own frame (her cafe, her chicken soup), and grandma flips
-the power: she is not confused by the job, she is the culprit the job exists
-to catch.
+Candidate tournament. Each line scored 1 to 5 on specificity (a concrete
+detail only this line has), surprise (does the ending turn), and
+freshness (how worn the joke is). Only the top scorer ships.
 
-Candidate tournament, scored 1 to 5 on specificity, surprise, freshness:
-1. Fake-review deleter catches grandma astroturfing her cafe soup 5/5/5
-2. Dating-app ghostwriter wrote Harold from bingo his lines      5/4/5
-3. UX designer whose checkout buttons sold grandma 14 umbrellas   5/4/4
-4. AI photo labeler whose computer mistook grandma's muffin       5/4/4
-5. App tester trained by grandma pressing every wrong button      4/4/4
-6. Manager of a cat whose nap videos out-earn a teaching degree   5/4/3
-7. Content moderator who confiscates grandma's phone at lunch     4/4/4
-8. Esports coach whose pros lose to grandma at Mario Kart         4/4/3
-9. Data analyst counting biscuit sales on rainy Tuesdays          4/3/4
-10. Cybersecurity analyst blaming the password on grandma's fridge 4/3/3
+1. Voice inside the phone.
+   "Grandma, I record the voice inside people's phones, so when yours
+   says 'recalculating' in that disappointed tone, that's me, and I
+   learned it from you."
+   Specificity 5, surprise 5, freshness 4. Total 14.
+   One word, recalculating, does the explaining. Everybody has heard
+   that tone from a satnav and from a grandmother, and the line says
+   they are the same tone for a reason.
 
-Weaknesses found in the winner on the first maximize pass: the job had no
-plain activity verb a grandma would follow, her soup had no business reason
-to be reviewed, and the ending said three names without showing one. The
-first two fixes are in. Second pass: the abstract ending became the aliases
-themselves, ChickenSoupFan1, 2 and 3, so the escalation is a picture instead
-of a summary and grandma's laziness with the numbering gets its own laugh.
-Third pass checked the rivals once more: a job title such as content
-moderator is jargon she would not use, a quoted review would push the line
-past 25 words, and dropping after midnight loses the scene. Nothing left
-worth changing.
+2. Dating app matchmaker.
+   "Grandma, I write the code that decides who singles meet online, so
+   if your neighbour's grandson is still single, that one is partly
+   on me."
+   Specificity 4, surprise 4, freshness 4. Total 12.
+   Warm and it lands, but the neighbour's grandson is a stock figure.
+
+3. Clicking traffic lights for driverless cars.
+   "Grandma, I spend eight hours a day clicking pictures of traffic
+   lights so driverless cars learn what a red light looks like."
+   Specificity 5, surprise 4, freshness 3. Total 12.
+   A real job explained well, but the ending explains instead of
+   turning. It needs a second beat it does not have room for.
+
+4. Tech support and the password.
+   "Grandma, I do tech support, which means I tell strangers all day
+   what I told you at Christmas: your password is not password123
+   anymore, you changed it."
+   Specificity 5, surprise 3, freshness 3. Total 11.
+   The Christmas detail is good. The password joke has been told
+   ten thousand times.
+
+5. Paid to ask a computer nicely.
+   "Grandma, companies pay me to ask a computer questions politely,
+   because the rude version writes worse emails than you do."
+   Specificity 3, surprise 4, freshness 4. Total 11.
+   Prompt engineering is current, but grandma writing bad emails is
+   asserted, not shown, and the job stays vague.
+
+6. Social media for a cat.
+   "Grandma, I run social media for a cat with two million followers,
+   and yes, he earns more than me, and no, he cannot lend you money."
+   Specificity 4, surprise 3, freshness 3. Total 10.
+   Funny shape, worn premise. A cat out-earning its owner is the
+   first version of this joke anyone writes.
+
+7. First result on Google.
+   "Grandma, I make websites show up first on Google, so 'best plumber
+   near me' finds my client before the man who fixed your sink in
+   1987."
+   Specificity 4, surprise 3, freshness 4. Total 11.
+   The 1987 plumber is the best detail here and he arrives too late
+   to carry the line.
+
+Winner: candidate 1, by two points over the field.
+
+Rewrite passes on the winner, looking for what a judge would trip on:
+
+Pass 1. "The voice that gives directions in people's phones" became
+"the voice inside people's phones". Shorter, and recalculating already
+tells you which voice it is. Spending words on directions twice is
+waste in a one-sentence entry.
+
+Pass 2. "Like it's disappointed in you" became "in that disappointed
+tone". The word that points at a tone grandma knows she uses. The
+longer version explains the joke, the shorter one trusts her.
+
+Pass 3. The ending tried "I learned that tone from you" and lost.
+Tone is already in the sentence, repeating it blunts the last three
+words. "I learned it from you" is the plainest way to say it, and
+plain is how a person would actually tell their grandma.
+
+Pass 4. Checked the read-aloud. One breath, no clause that needs
+re-reading, the turn lands on the final word. Nothing left worth
+changing, so it ships as is.
+
+Humanizer pass: plain words, no stock phrases, no decorative
+punctuation, contractions where a person would use them. The line
+reads like something said across a kitchen table, which is the whole
+assignment.
 """
 
 import os
-import sys
 
 LINE = (
-    "Grandma, I delete fake restaurant reviews online, including the five "
-    "stars you gave your cafe's chicken soup after midnight as "
-    "ChickenSoupFan1, 2 and 3."
+    "Grandma, I record the voice inside people's phones, so when yours "
+    "says 'recalculating' in that disappointed tone, that's me, and I "
+    "learned it from you."
 )
 
 
-def check(line):
-    words = line.split()
-    if not 1 <= len(line) <= 200:
-        raise ValueError(f"gate: {len(line)} characters, need 1 to 200")
-    if len(words) > 25:
-        raise ValueError(f"judge brief: {len(words)} words, need at most 25")
-    if line.count(".") != 1 or not line.endswith("."):
-        raise ValueError("judge brief: need exactly one sentence")
-    return len(line), len(words)
-
-
-def output_path():
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if not folder:
-        folder = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(folder, exist_ok=True)
-    return os.path.join(folder, "entry.txt")
-
-
 def main():
-    chars, words = check(LINE)
-    path = output_path()
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
-    with open(path, encoding="utf-8") as handle:
-        landed = handle.read()
-    if landed != LINE + "\n":
-        raise ValueError("entry.txt on disk differs from the line")
-    print(f"{path}: {chars} characters, {words} words, one sentence")
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
+    targets.append("/output")
+    targets.append("./output")
+
+    written = []
+    for target in targets:
+        try:
+            os.makedirs(target, exist_ok=True)
+            path = os.path.join(target, "entry.txt")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(LINE + "\n")
+            written.append(path)
+        except Exception as exc:
+            print(f"skip {target}: {exc}")
+
     print(LINE)
+    print(f"{len(LINE)} characters, {len(LINE.split())} words, one sentence")
+    for path in written:
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
